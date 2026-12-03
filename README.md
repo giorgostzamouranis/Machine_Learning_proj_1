@@ -30,6 +30,12 @@ This repository contains a project for building and evaluating machine learning 
 - The main dataset used for training and validation of the machine learning models.
 - Contains both features and target labels.
 
+### 7. `rain_prediction.py`
+- A standalone, reproducible script version of the notebook workflow (see below).
+
+### 8. `rain_results.png`
+- Figure produced by `rain_prediction.py`.
+
 ---
 
 ## Project Structure
@@ -72,3 +78,35 @@ This repository contains a project for building and evaluating machine learning 
      - A column for `id` from the test set.
      - A column for predicted values.
 
+---
+
+## Script Version (`rain_prediction.py`)
+
+A refactored version of the notebook's exploration, preprocessing and model-comparison steps as a single script.
+
+```bash
+pip install pandas scikit-learn matplotlib
+python rain_prediction.py
+```
+
+Changes compared with the notebook:
+- The workflow is organised into functions: `engineer_features`, `build_preprocessor` and `evaluate_models`.
+- Imputation and scaling are fitted on the training split only, inside a scikit-learn `Pipeline`, so no information from the validation split leaks into preprocessing.
+- The train/validation split is stratified on `RainTomorrow`.
+- Accuracy and a majority-class baseline are reported alongside F1.
+
+Validation results (30% stratified hold-out, default hyperparameters):
+
+| Model | F1 | Accuracy |
+|---|---|---|
+| MLP | 0.5702 | 0.8132 |
+| Logistic Regression | 0.5420 | 0.8247 |
+| SVC | 0.5221 | 0.8261 |
+| KNN | 0.4908 | 0.8086 |
+| Random Forest | 0.4670 | 0.8146 |
+| Decision Tree | 0.4484 | 0.7471 |
+| Naive Bayes | 0.4129 | 0.5824 |
+
+Majority-class baseline accuracy: 0.7742.
+
+![Results](rain_results.png)
